@@ -1,0 +1,302 @@
+:root {
+    --kado-admin-paper: #faf7ef;
+    --kado-admin-card: #fffdf7;
+    --kado-admin-ink: #20372c;
+    --kado-admin-green: #224333;
+    --kado-admin-sage: #e4ebe1;
+    --kado-admin-muted: #536457;
+    --kado-admin-line: #dcded1;
+    --kado-admin-rust: #a83f27;
+}
+
+.fi-body {
+    color: var(--kado-admin-ink);
+    background: var(--kado-admin-paper);
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+
+.fi-body .fi-main {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(.875rem, 2.2vw, 2.25rem);
+}
+
+.fi-body .fi-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.fi-body .fi-main-ctn,
+.fi-body .fi-main,
+.fi-body .fi-page {
+    background: var(--kado-admin-paper);
+}
+
+.fi-body .fi-topbar,
+.fi-body .fi-sidebar,
+.fi-body .fi-sidebar-header,
+.fi-body .fi-sidebar-nav,
+.fi-body .fi-section,
+.fi-body .fi-ta-ctn,
+.fi-body .fi-wi-stats-overview-stat,
+.fi-body .fi-simple-main {
+    background: var(--kado-admin-card);
+    border-color: var(--kado-admin-line);
+}
+
+.fi-body .fi-sidebar {
+    border-right: 1px solid var(--kado-admin-line);
+}
+
+.fi-body .fi-sidebar-header {
+    min-height: 4.75rem;
+    border-bottom: 1px solid var(--kado-admin-line);
+}
+
+.fi-body .fi-logo,
+.fi-body .fi-header-heading,
+.fi-body .fi-simple-header-heading,
+.fi-body .fi-section-header-heading {
+    color: var(--kado-admin-ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: -.04em;
+}
+
+.fi-body .fi-header-heading { font-size: 1.85rem; }
+
+.fi-body .fi-sidebar-item-label,
+.fi-body .fi-topbar-item-label,
+.fi-body .fi-breadcrumbs-item-label {
+    color: var(--kado-admin-ink);
+}
+
+.fi-body .fi-sidebar-item-button:hover,
+.fi-body .fi-topbar-item-btn:hover {
+    background: var(--kado-admin-sage);
+}
+
+.fi-body .fi-sidebar-item-active > .fi-sidebar-item-button {
+    background: var(--kado-admin-sage);
+}
+
+.fi-body .fi-sidebar-item-active .fi-sidebar-item-label,
+.fi-body .fi-sidebar-item-active .fi-sidebar-item-icon {
+    color: var(--kado-admin-green);
+}
+
+.fi-body .kado-flaticon-icon {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+    filter: invert(21%) sepia(15%) saturate(1130%) hue-rotate(91deg) brightness(89%) contrast(88%);
+}
+
+.fi-body .fi-sidebar-item-icon img {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+    filter: invert(21%) sepia(15%) saturate(1130%) hue-rotate(91deg) brightness(89%) contrast(88%);
+}
+
+.fi-body .fi-sidebar-item-button:focus-visible,
+.fi-body a:focus-visible,
+.fi-body button:focus-visible {
+    outline: 3px solid var(--kado-admin-rust);
+    outline-offset: 3px;
+}
+
+.fi-body .fi-btn-color-primary {
+    --c-400: 168 63 39;
+    --c-500: 168 63 39;
+    --c-600: 135 49 29;
+}
+
+.fi-body .fi-input-wrp,
+.fi-body .fi-select-input,
+.fi-body .fi-ta-ctn {
+    border-color: var(--kado-admin-line);
+}
+
+.kadomatic-overview {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.kadomatic-overview__heading {
+    display: grid;
+    gap: .4rem;
+}
+
+.kadomatic-overview__eyebrow {
+    margin: 0;
+    color: var(--kado-admin-rust);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.kadomatic-overview__heading h2 {
+    margin: 0;
+    color: var(--kado-admin-ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+}
+
+.kadomatic-overview__heading > p:last-child {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--kado-admin-muted);
+    line-height: 1.55;
+}
+
+.kadomatic-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.kadomatic-overview-card {
+    display: flex;
+    min-width: 0;
+    min-height: 13rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--kado-admin-line);
+    border-radius: .75rem 1.5rem .75rem .75rem;
+    background: var(--kado-admin-card);
+    color: var(--kado-admin-ink);
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgb(32 55 44 / 5%);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.kadomatic-overview-card:hover {
+    transform: translateY(-2px);
+    border-color: #8ca793;
+    box-shadow: 0 12px 28px rgb(32 55 44 / 10%);
+}
+
+.kadomatic-overview-card:focus-visible {
+    outline: 3px solid var(--kado-admin-rust);
+    outline-offset: 3px;
+}
+
+.kadomatic-overview-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.kadomatic-overview-card__label {
+    margin: 0;
+    color: var(--kado-admin-muted);
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.kadomatic-overview-card__count {
+    margin: .4rem 0 0;
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.kadomatic-overview-card__icon {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: none;
+    place-items: center;
+    border-radius: .65rem 1rem .65rem .65rem;
+    background: var(--kado-admin-sage);
+}
+
+.kadomatic-overview-card__icon img {
+    display: block;
+    width: 1.65rem;
+    height: 1.65rem;
+    object-fit: contain;
+    filter: invert(21%) sepia(15%) saturate(1130%) hue-rotate(91deg) brightness(89%) contrast(88%);
+}
+
+.kadomatic-overview-card__description {
+    margin: 0;
+    color: var(--kado-admin-muted);
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.kadomatic-overview-card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--kado-admin-rust);
+    font-size: .88rem;
+    font-weight: 750;
+}
+
+.kadomatic-overview-card:hover .kadomatic-overview-card__action span {
+    transform: translateX(3px);
+}
+
+.kadomatic-overview-card__action span {
+    transition: transform 180ms ease;
+}
+
+.kadomatic-icon-credit {
+    margin: 0;
+    color: var(--kado-admin-muted);
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+.kadomatic-icon-credit a {
+    color: var(--kado-admin-green);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.fi-body .fi-simple-main {
+    border-radius: .75rem 2.25rem .75rem .75rem;
+}
+
+@media (max-width: 40rem) {
+    .kadomatic-overview-grid { grid-template-columns: 1fr; }
+    .kadomatic-overview-card { min-height: 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kadomatic-overview-card,
+    .kadomatic-overview-card__action span { transition: none; }
+    .kadomatic-overview-card:hover { transform: none; }
+}
+
+@media (min-width: 60rem) {
+    .fi-body .fi-simple-layout {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .fi-body .fi-simple-layout::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 0 53%;
+        z-index: -1;
+        background: var(--kado-admin-green) url('../images/bucket_bunga_8.jpeg') center / cover;
+    }
+
+    .fi-body .fi-simple-main-ctn {
+        align-self: flex-start;
+        width: 53%;
+        padding-inline: 2rem;
+    }
+}

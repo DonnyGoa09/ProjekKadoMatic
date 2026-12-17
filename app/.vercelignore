@@ -1,0 +1,12 @@
+# Composer and npm dependencies are installed during the Vercel build.
+/vendor
+/node_modules
+
+# The Composer "vercel" script regenerates frontend assets during deployment.
+/public/build
+
+# Keep local credentials and Vercel CLI state out of deployment uploads.
+/.env
+/.env.*
+/.vercel
+/.git

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "entrypoint": "Dockerfile",
+      "runtime": "container",
+      "framework": "container"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": { "service": "app" }
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "TRUSTED_PROXIES": "*",
+    "LOG_CHANNEL": "stderr",
+    "DB_CONNECTION": "pgsql",
+    "DB_POOLED": "false",
+    "DB_SCHEMA": "kadomatic",
+    "DB_SSLMODE": "require",
+    "SUPABASE_URL": "https://iismnlevpltzixvdfxqa.supabase.co",
+    "SUPABASE_STORAGE_BUCKET": "kadomatic-products",
+    "SESSION_DRIVER": "cookie",
+    "SESSION_ENCRYPT": "true",
+    "SESSION_SECURE_COOKIE": "true",
+    "CACHE_STORE": "database"
+  }
+}
