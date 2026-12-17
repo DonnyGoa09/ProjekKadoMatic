@@ -4,6 +4,7 @@ import { createInertiaApp, Head, Link, useForm, usePage } from '@inertiajs/react
 import {
     ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Cake, Check, ChevronDown, Gift,
     GraduationCap, HandHeart, Heart, Search, SlidersHorizontal, Sparkles, Users, Wallet, MessageCircle, Menu,
+    ChevronLeft, ChevronRight, Pause, Play,
 } from 'lucide-react';
 import '../css/app.css';
 
@@ -23,16 +24,11 @@ function Brand() {
     return <Link href="/" className="brand"><span className="brand-icon"><Gift aria-hidden="true" size={20} /></span>KadoMatic</Link>;
 }
 
-const navigationLinks = [
-    ['/', 'Beranda'],
-    ['/ide', 'Jelajah ide'],
-    ['/tentang-kami', 'Tentang kami'],
-    ['/panduan', 'Panduan'],
-    ['/upgrade', 'Konsultasi hadiah'],
-];
+const primaryLinks = [['/', 'Beranda'], ['/ide', 'Jelajah ide'], ['/upgrade', 'Konsultasi hadiah']];
+const infoLinks = [['/tentang-kami', 'Tentang kami'], ['/panduan', 'Panduan']];
 
-function NavigationLinks() {
-    return navigationLinks.map(([href, label]) => <a className="nav-link" href={href} key={href}>{label}</a>);
+function NavigationLinks({ links, className = 'nav-link' }) {
+    return links.map(([href, label]) => <a className={className} href={href} key={href}>{label}</a>);
 }
 
 function Layout({ title, description = 'Temukan hadiah sesuai momen, penerima, dan anggaran di KadoMatic.', canonical, image, seo, robots = 'index,follow', children }) {
@@ -59,11 +55,11 @@ function Layout({ title, description = 'Temukan hadiah sesuai momen, penerima, d
         <header className="top">
             <nav className="wrap nav" aria-label="Navigasi utama">
                 <Brand />
-                <div className="nav-links"><NavigationLinks /></div>
+                <div className="nav-links"><NavigationLinks links={primaryLinks.slice(1)} /></div>
                 <a className="button button-nav" href="/#cari">Cari kado <ArrowUpRight aria-hidden="true" size={17} /></a>
-                <details className="mobile-menu">
-                    <summary><Menu aria-hidden="true" size={20} /> Menu</summary>
-                    <div className="mobile-menu-links"><NavigationLinks /></div>
+                <details className="site-menu">
+                    <summary><span className="desktop-menu-label">Info <ChevronDown aria-hidden="true" size={16} /></span><span className="mobile-menu-label"><Menu aria-hidden="true" size={20} /> Menu</span></summary>
+                    <div className="site-menu-links"><div className="menu-primary"><NavigationLinks links={primaryLinks} /></div><NavigationLinks links={infoLinks} /></div>
                 </details>
             </nav>
         </header>
@@ -234,7 +230,66 @@ function Finder({ occasions, recipients }) {
     </section>;
 }
 
-function Home({ occasions, recipients, items }) {
+function HeroShowcase({ featured = [] }) {
+    const [active, setActive] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const [hovered, setHovered] = useState(false);
+    const [focused, setFocused] = useState(false);
+    const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    useEffect(() => {
+        const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const update = () => setReducedMotion(preference.matches);
+        preference.addEventListener('change', update);
+        return () => preference.removeEventListener('change', update);
+    }, []);
+
+    useEffect(() => {
+        if (featured.length < 2 || paused || hovered || focused || reducedMotion) return;
+        const timer = window.setInterval(() => {
+            if (!document.hidden) setActive((index) => (index + 1) % featured.length);
+        }, 5500);
+        return () => window.clearInterval(timer);
+    }, [featured.length, paused, hovered, focused, reducedMotion]);
+
+    function move(direction) {
+        setActive((index) => (index + direction + featured.length) % featured.length);
+    }
+
+    if (!featured.length) {
+        return <div className="hero-media"><img src="/images/gift-guide.webp" alt="Kotak hadiah" width="1280" height="960" fetchPriority="high" /></div>;
+    }
+
+    return <div className="hero-showcase" role="region" aria-label="Produk pilihan UMKM" aria-roledescription="carousel"
+        onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+        <div className="hero-media">
+            {featured.map((gift, index) => <Link key={gift.slug} href={'/hadiah/' + gift.slug}
+                className={'hero-slide' + (index === active ? ' is-active' : '')} tabIndex={index === active ? 0 : -1} aria-hidden={index !== active}>
+                <GiftPhoto slug={gift.slug} photoUrl={gift.photoUrl} loading={index === 0 ? 'eager' : 'lazy'} />
+                <span className="hero-caption">
+                    <span className="hero-caption-label">Pilihan UMKM</span>
+                    <strong>{gift.name}</strong>
+                    <span>{gift.partner?.name} · {rupiah(gift.price)}</span>
+                </span>
+            </Link>)}
+        </div>
+        {featured.length > 1 && <div className="hero-controls">
+            <div className="hero-dots" aria-label="Pilih produk">
+                {featured.map((gift, index) => <button key={gift.slug} type="button" aria-label={'Tampilkan ' + gift.name}
+                    aria-pressed={active === index} onClick={() => setActive(index)} />)}
+            </div>
+            <div className="hero-control-buttons">
+                <button type="button" aria-label="Produk sebelumnya" onClick={() => move(-1)}><ChevronLeft size={18} /></button>
+                <button type="button" aria-label={paused || reducedMotion ? 'Putar otomatis' : 'Jeda otomatis'} disabled={reducedMotion}
+                    onClick={() => setPaused(!paused)}>{paused || reducedMotion ? <Play size={16} /> : <Pause size={16} />}</button>
+                <button type="button" aria-label="Produk berikutnya" onClick={() => move(1)}><ChevronRight size={18} /></button>
+            </div>
+        </div>}
+    </div>;
+}
+
+function Home({ occasions, recipients, items, featured }) {
     return <Layout title="Temukan ide hadiah">
         <div className="wrap">
             <section className="hero">
@@ -244,7 +299,7 @@ function Home({ occasions, recipients, items }) {
                     <p className="hero-description">Dari ulang tahun hingga ucapan terima kasih, cari ide hadiah sesuai momen, penerima, dan anggaranmu.</p>
                     <a className="button button-primary" href="#cari">Temukan kado <ArrowDown aria-hidden="true" size={19} /></a>
                 </div>
-                <div className="hero-media"><img src="/images/gift-guide.webp" alt="Kotak hadiah berbalut kertas krem dengan pita terakota" width="1280" height="960" fetchPriority="high" /></div>
+                <HeroShowcase featured={featured} />
             </section>
             <Finder occasions={occasions} recipients={recipients} />
             <section id="ide" className="collection" aria-labelledby="catalog-heading">
@@ -253,7 +308,7 @@ function Home({ occasions, recipients, items }) {
                     <p>Pilihan ide hadiah dari toko dan mitra lokal.</p>
                 </div>
                 <Catalog items={items} />
-            <div className="collection-action"><a className="button button-outline" href="/ide">Jelajahi semua produk <ArrowRight aria-hidden="true" size={17} /></a></div>
+                <div className="collection-action"><a className="button button-outline" href="/ide">Jelajahi semua produk <ArrowRight aria-hidden="true" size={17} /></a></div>
             </section>
         </div>
     </Layout>;

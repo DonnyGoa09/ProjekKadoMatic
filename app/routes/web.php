@@ -12,12 +12,14 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     $gifts = Gift::query()->where('is_active', true)->whereIn('stock_status', ['available', 'limited'])
-        ->with('partner')->latest()->limit(3)->get();
+        ->whereHas('partner', fn ($query) => $query->where('is_active', true))
+        ->with('partner')->latest()->limit(6)->get();
 
     return Inertia::render('Home', [
         'occasions' => EventCategory::query()->where('is_active', true)->orderBy('name')->pluck('name', 'slug'),
         'recipients' => AgeGroup::query()->where('is_active', true)->orderBy('min_age')->pluck('name', 'slug'),
-        'items' => $gifts->keyBy('slug')->map(fn (Gift $gift) => giftPayload($gift)),
+        'featured' => $gifts->map(fn (Gift $gift) => giftPayload($gift))->values(),
+        'items' => $gifts->take(3)->keyBy('slug')->map(fn (Gift $gift) => giftPayload($gift)),
     ]);
 })->name('home');
 
