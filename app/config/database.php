@@ -100,6 +100,9 @@ return [
                 ? ['search_path' => env('DB_SCHEMA', 'public')]
                 : [],
             'pooled' => env('DB_POOLED', false),
+            'options' => extension_loaded('pdo_pgsql')
+                ? [PDO::ATTR_EMULATE_PREPARES => true]
+                : [],
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 
